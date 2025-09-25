@@ -20,16 +20,16 @@ const get = <T extends unknown>(endpoint: string, params: any = {}) =>
     axiosInstance.get<T>(endpoint + `?key=${process.env.EXPO_PUBLIC_API_KEY}`, {params});
 
 const post = <T extends unknown>(endpoint: string, params: any = {}, config: AxiosRequestConfig<any> = {}) => 
-    axiosInstance.post<T>(endpoint + `?key=${process.env.API_KEY}` , params, config);
+    axiosInstance.post<T>(API_URL + endpoint + `?key=${process.env.EXPO_PUBLIC_API_KEY}` , params, config);
 
 const put = <T extends unknown>(endpoint: string, params: any = {}, config: AxiosRequestConfig<any> = {}) => 
-    axiosInstance.put<T>(endpoint + `?key=${process.env.API_KEY}`, params, config);
+    axiosInstance.put<T>(API_URL + endpoint + `?key=${process.env.EXPO_PUBLIC_API_KEY}`, params, config);
 
 const deletar = <T extends unknown>(endpoint: string, params: any = {}) => 
-    axiosInstance.delete<T>(endpoint + `?key=${process.env.API_KEY}`, {params});
+    axiosInstance.delete<T>(API_URL + endpoint + `?key=${process.env.EXPO_PUBLIC_API_KEY}`, {params});
 
 const patch = <T extends unknown>(endpoint: string, params: any = {}) => 
-    axiosInstance.patch<T>(endpoint + `?key=${process.env.API_KEY}`, params);
+    axiosInstance.patch<T>(API_URL + endpoint + `?key=${process.env.EXPO_PUBLIC_API_KEY}`, params);
 
 
 const errorHandler = (error: any, message?: string) => {
